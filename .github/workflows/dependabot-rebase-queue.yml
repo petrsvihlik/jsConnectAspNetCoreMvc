@@ -1,0 +1,26 @@
+# Thin caller: the logic lives in petrsvihlik/maintenance. Only needed when the default
+# branch requires PRs to be up to date before merging.
+name: Dependabot rebase queue
+
+on:
+  push:
+    branches: [master]
+  workflow_run: # zizmor: ignore[dangerous-triggers]
+    workflows: ["Build & Test"]
+    types: [completed]
+  schedule:
+    - cron: '17 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: dependabot-rebase-queue
+  cancel-in-progress: true
+
+jobs:
+  rebase-next:
+    uses: petrsvihlik/maintenance/.github/workflows/dependabot-rebase-queue.yml@main
+    secrets: inherit
