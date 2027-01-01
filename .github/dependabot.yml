@@ -8,6 +8,9 @@ updates:
       day: monday
       time: "12:00"
       timezone: "Europe/Prague"
+    # Lets a freshly published (possibly compromised) version age a week before it is proposed.
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 10
     groups:
       microsoft-extensions:
@@ -34,6 +37,8 @@ updates:
       day: monday
       time: "12:00"
       timezone: "Europe/Prague"
+    cooldown:
+      default-days: 7
     open-pull-requests-limit: 5
     groups:
       actions:
